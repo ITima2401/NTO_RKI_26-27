@@ -10,16 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2bf908933ae95d14d98fecec4ce86154, type: 3}
-  m_Name: EnemyData
+  m_Name: EnemyData 1
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   HP: 3
   Damage: 1
   Speed: 5
-  StopRange: 1
-  EnemyPref: {fileID: 3210408185894953756, guid: a306016e17a7991498edc2c36b290653, type: 3}
+  StopRange: 10
+  EnemyPref: {fileID: 8394052364378537329, guid: d741352e17c02cc46b1b3c1282302922, type: 3}
   LootPref: {fileID: 4146144587859368764, guid: dfcebc413e9955d48aa0d7fa7c567e27, type: 3}
-  SlowRange: 75
-  AttackCD: 0
-  AttackRange: 0
-  BulletSpeed: 0
-  Bullet: {fileID: 0}
+  SlowRange: 0
+  AttackCD: 1.5
+  AttackRange: 2
+  BulletSpeed: 8
+  Bullet: {fileID: 2902682164308045485, guid: ae89fb1a07770494a9aaf0a4346398b7, type: 3}
