@@ -7,6 +7,7 @@ public class SimpleRelic : Item
     public int HP;
     public int MaxHP;
     public int Luck;
+    public int Fire;
     public int MiliDamage;
     public int RangeDamage;
     public int MaxWeaponCount;

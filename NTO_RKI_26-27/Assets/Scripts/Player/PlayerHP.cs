@@ -26,11 +26,12 @@ public class PlayerHP : MonoBehaviour, IDamage
     }
     private void WaveStart(WaveStartedEvent _) { StartCoroutine(Regen()); }
     private void WaveEnd(WaveEndedEvent _) { StopAllCoroutines(); }
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage, float fire)
     {
         var bus = GameBootstrap.Instance?.Bus;
         if (bus == null) { Debug.LogError("GameBootstrap = null"); return; }
         bus.Publish<HPAddEvent>(new HPAddEvent(-damage,0));
+        if (fire >= 1) StartCoroutine(Fire(damage, fire));
     }
     private void HPChange(HPChangedEvent changedEvent)
     {
@@ -41,7 +42,16 @@ public class PlayerHP : MonoBehaviour, IDamage
     private void Death()
     {
         deadPanel.SetActive(true);
-        Debug.Log("Смерть");
+        GameBootstrap.Instance?.Bus.Publish(new WaveEndedEvent(GameStats.WaveNum));
+    }
+    IEnumerator Fire(int damage,float fire)
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(1f);
+            if (fire >= 1) { TakeDamage(damage, 0); fire--; }
+            else yield break;
+        }
     }
     IEnumerator Regen()
     {

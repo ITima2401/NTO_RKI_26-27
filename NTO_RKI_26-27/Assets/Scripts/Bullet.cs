@@ -4,6 +4,7 @@ using UnityEngine;
 public class Bullet : MonoBehaviour
 {
     public int Damage;
+    public float Fire;
     public Vector3 dir;
     public Rigidbody rb;
     public string _tag;
@@ -23,7 +24,7 @@ public class Bullet : MonoBehaviour
     {
         if (other.gameObject.CompareTag(_tag) && other.isTrigger == false && other.TryGetComponent<IDamage>(out var target))
         {
-            target.TakeDamage(Damage);
+            target.TakeDamage(Damage,Fire);
             Destroy(gameObject);
         }
     }

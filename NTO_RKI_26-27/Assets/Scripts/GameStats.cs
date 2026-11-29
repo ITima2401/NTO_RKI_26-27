@@ -14,6 +14,7 @@ public static class GameStats
     //Crit Damage
 
     public static int Luck;
+    public static int Fire;
     public static int HP;
     public static int MaxHP;
     public static int Money;

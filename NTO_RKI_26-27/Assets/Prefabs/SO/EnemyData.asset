@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: EnemyData
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   HP: 6
+  Fire: 2
   Damage: 1
   Speed: 4
   StopRange: 1

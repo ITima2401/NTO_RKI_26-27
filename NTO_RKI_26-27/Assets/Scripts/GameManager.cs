@@ -15,6 +15,7 @@ public class GameManager : MonoBehaviour
 
 
         GameStats.Luck = 0;
+        GameStats.Fire = 0;
         GameStats.HP = 0;
         GameStats.MaxHP = 0;
         GameStats.Money = 0;    
@@ -27,6 +28,7 @@ public class GameManager : MonoBehaviour
         GameStats.Damage = 0;
         ChangeMaxWeaponCount(new MaxWeaponCountAddEvent(defaultStats.MaxWeaponCount));
         ChangeLuck(new LuckAddEvent(defaultStats.Luck));
+        ChangeFire(new FireAddEvent(defaultStats.Fire));
         ChangeHP(new HPAddEvent(defaultStats.HP, defaultStats.HP));
         ChangeDamage(new DamageAddEvent(defaultStats.Damage));
         ChangeMiliDamage(new MiliDamageAddEvent(defaultStats.MiliDamage));
@@ -51,6 +53,7 @@ public class GameManager : MonoBehaviour
         bus.Subscribe<RegenAddEvent>(ChangeRegen);
         bus.Subscribe<MoneyAddEvent>(ChangeMoney);
         bus.Subscribe<LuckAddEvent>(ChangeLuck);
+        bus.Subscribe<FireAddEvent>(ChangeFire);
         bus.Subscribe<MaxWeaponCountAddEvent>(ChangeMaxWeaponCount);
         bus.Subscribe<ItemAddEvent>(ChangeItems);
         bus.Subscribe<PlayerObjUpdate>(ChangePlayerObj);
@@ -70,6 +73,7 @@ public class GameManager : MonoBehaviour
         bus.Unsubscribe<RegenAddEvent>(ChangeRegen);
         bus.Unsubscribe<MoneyAddEvent>(ChangeMoney);
         bus.Unsubscribe<LuckAddEvent>(ChangeLuck);
+        bus.Unsubscribe<FireAddEvent>(ChangeFire);
         bus.Unsubscribe<MaxWeaponCountAddEvent>(ChangeMaxWeaponCount);
         bus.Unsubscribe<ItemAddEvent>(ChangeItems);
         bus.Unsubscribe<PlayerObjUpdate>(ChangePlayerObj);
@@ -91,6 +95,7 @@ public class GameManager : MonoBehaviour
                 ChangeHP(new HPAddEvent(relic.HP, relic.MaxHP));
             if (relic.MaxWeaponCount != 0) ChangeMaxWeaponCount(new MaxWeaponCountAddEvent(relic.MaxWeaponCount));
             if (relic.Luck != 0) ChangeLuck(new LuckAddEvent(relic.Luck));
+            if (relic.Fire != 0) ChangeFire(new FireAddEvent(relic.Fire));
             if (relic.MiliDamage != 0) ChangeMiliDamage(new MiliDamageAddEvent(relic.MiliDamage));
             if (relic.RangeDamage != 0) ChangeRangeDamage(new RangeDamageAddEvent(relic.RangeDamage));
             if (relic.Damage_mod != 0) ChangeDamage(new DamageAddEvent(relic.Damage_mod));
@@ -178,6 +183,15 @@ public class GameManager : MonoBehaviour
         GameStats.Luck += luck.Luck;
         bus.Publish(new LuckChangedEvent(GameStats.Luck));
     }
+    private void ChangeFire(FireAddEvent fire)
+    {
+        var bus = GameBootstrap.Instance?.Bus;
+        if (bus == null) { Debug.LogError(" GameBootstrap = null"); return; }
+
+        GameStats.Fire += fire.Fire;
+        bus.Publish(new FireChangedEvent(GameStats.Fire));
+    }
+
     private void ChangeMaxWeaponCount(MaxWeaponCountAddEvent maxWeaponCount)
     {
         var bus = GameBootstrap.Instance?.Bus;

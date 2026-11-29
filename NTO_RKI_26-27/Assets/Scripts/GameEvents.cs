@@ -76,6 +76,12 @@ public readonly struct LuckChangedEvent
     public readonly int Luck;
     public LuckChangedEvent(int luck) { Luck = luck; }
 }
+// Событие: добавился огонь.
+public readonly struct FireChangedEvent
+{
+    public readonly int Fire;
+    public FireChangedEvent(int fire) { Fire = fire; }
+}
 // Событие: изменилось макс. кол-во  оружий.
 public readonly struct MaxWeaponCountChangeEvent
 {
@@ -143,6 +149,12 @@ public readonly struct LuckAddEvent
 {
     public readonly int Luck;
     public LuckAddEvent(int luck) { Luck = luck; }
+}
+// Событие: добавился огонь.
+public readonly struct FireAddEvent
+{
+    public readonly int Fire;
+    public FireAddEvent(int fire) { Fire = fire; }
 }
 // Событие: добавилось макс. кол-во  оружий.
 public readonly struct MaxWeaponCountAddEvent

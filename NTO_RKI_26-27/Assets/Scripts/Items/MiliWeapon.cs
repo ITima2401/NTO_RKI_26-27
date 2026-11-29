@@ -67,7 +67,7 @@ public class MiliWeapon : Weapon
             enemis.Add(other.gameObject);
             if (isAttack && other.TryGetComponent<IDamage>(out var enemy))
             {
-                enemy.TakeDamage(Convert.ToInt32(GameStats.MiliDamage * Damage * GameStats.Damage / 100));
+                enemy.TakeDamage(Convert.ToInt32(GameStats.MiliDamage * Damage * GameStats.Damage / 100), Fire * GameStats.Fire / 100);
                 isAttack = false;
                 target = Target;
                 Speed = BaseSpeed;
@@ -81,7 +81,7 @@ public class MiliWeapon : Weapon
     {
         if (other.gameObject.CompareTag("Enemy") && isAttack && other.TryGetComponent<IDamage>(out var enemy))
         {
-            enemy.TakeDamage(Convert.ToInt32(GameStats.MiliDamage * Damage * GameStats.Damage / 100));
+            enemy.TakeDamage(Convert.ToInt32(GameStats.MiliDamage * Damage * GameStats.Damage / 100),Fire * GameStats.Fire / 100);
             isAttack = false;
             target = Target;
             Speed = BaseSpeed;

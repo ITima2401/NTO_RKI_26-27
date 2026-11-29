@@ -4,6 +4,7 @@ public class Weapon : MonoBehaviour
 {
     public Transform Target;
     protected Transform target;
+    public float Fire;
     public float Range;
     public float Speed;
     public float BaseSpeed;
@@ -30,6 +31,7 @@ public class Weapon : MonoBehaviour
         if(weapon == null||_target == null) return;
         Target = _target;
         target = _target;
+        Fire = weapon.Fire;
         Range = weapon.Range;
         Damage = weapon.Damage;
         isChase = weapon.isChase;

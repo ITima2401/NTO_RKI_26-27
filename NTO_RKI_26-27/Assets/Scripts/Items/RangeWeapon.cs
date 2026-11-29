@@ -70,12 +70,13 @@ public class RangeWeapon : Weapon
                     }
                 }
                 if (Bullet == null) yield break;
-                GameObject _bullet = Instantiate(Bullet, transform.position + dir, Quaternion.LookRotation(dir));
-                _bullet.GetComponent<Bullet>().Damage = 
+                Bullet _bullet = Instantiate(Bullet, transform.position + dir, Quaternion.LookRotation(dir)).GetComponent<Bullet>();
+                _bullet.Damage = 
                     Convert.ToInt32(GameStats.RangeDamage * Damage * GameStats.Damage / 100);
-                _bullet.GetComponent<Bullet>().dir = dir * BulletSpeed;
-                _bullet.GetComponent<Bullet>()._tag = "Enemy";
-                Destroy(_bullet, BulletRange);
+                _bullet.dir = dir * BulletSpeed;
+                _bullet._tag = "Enemy";
+                _bullet.Fire = Fire * GameStats.Fire / 100;
+                Destroy(_bullet.gameObject, BulletRange);
 
                 yield return new WaitForSeconds(Recharge);
                 isRecharge = true;

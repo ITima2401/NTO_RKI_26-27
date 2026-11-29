@@ -10,5 +10,5 @@ public interface IEventBus
 }
 public interface IDamage
 {
-    void TakeDamage(int damage);
+    void TakeDamage(int damage,float fire);
 }

@@ -7,8 +7,9 @@ public class RangeEnemy : Enemy
     public float AttackRange;
     public GameObject bullet;
     public bool isRecharge = true;
-    void Update()
+    public override void Update()
     {
+        base.Update();
         if (Player == null) return;
         Vector3 dir = (Player.position - transform.position).normalized;
         float Magnitude = (Player.position - transform.position).magnitude;
@@ -42,11 +43,12 @@ public class RangeEnemy : Enemy
     {
         isRecharge = false;
         if (bullet == null) yield break;
-        GameObject _bullet = Instantiate(bullet, transform.position + dir , Quaternion.LookRotation(dir));
-        _bullet.GetComponent<Bullet>().Damage = Damage;
-        _bullet.GetComponent<Bullet>().dir = dir * BulletSpeed;
-        _bullet.GetComponent<Bullet>()._tag = "Player";
-        Destroy(_bullet, AttackRange);
+        Bullet _bullet = Instantiate(bullet, transform.position + dir , Quaternion.LookRotation(dir)).GetComponent<Bullet>();
+        _bullet.Damage = Damage;
+        _bullet.dir = dir * BulletSpeed;
+        _bullet._tag = "Player";
+        _bullet.Fire = fire;
+        Destroy(_bullet.gameObject, AttackRange);
         yield return new WaitForSeconds(attackCD);
         isRecharge = true;
     }

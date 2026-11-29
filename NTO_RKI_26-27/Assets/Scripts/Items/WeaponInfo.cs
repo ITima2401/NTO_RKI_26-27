@@ -9,6 +9,7 @@ public class WeaponInfo : Item
     public bool isChase = true;
     public bool isRange;
     public float Range;
+    public float Fire;
     [Header("Только для Range Weapon")]
     public GameObject Bullet;
     public float BulletRange;

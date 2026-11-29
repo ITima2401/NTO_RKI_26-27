@@ -4,6 +4,7 @@ using UnityEngine;
 public class EnemyData : ScriptableObject
 {
     public int HP;
+    public int Fire;
     public int Damage;
     public float Speed;
     public float StopRange;

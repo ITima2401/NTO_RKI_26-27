@@ -6,6 +6,7 @@ public class DefaultStats : ScriptableObject
 {
     public int HP;
     public int Luck;
+    public int Fire;
     public int MiliDamage;
     public int RangeDamage;
     public int MaxWeaponCount;

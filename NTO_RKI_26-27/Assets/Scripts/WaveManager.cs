@@ -5,6 +5,7 @@ public class WaveManager : MonoBehaviour
 {
     [SerializeField] WaveData[] waveDatas;
     [SerializeField] GameObject finalPanel;
+    [SerializeField] GameObject Fon;
     private int WaveNumber;
 
     private void Start()
@@ -17,7 +18,11 @@ public class WaveManager : MonoBehaviour
         var bus = GameBootstrap.Instance?.Bus;
         if (bus == null) {Debug.LogError(" GameBootstrap = null"); return;}
         if (waveDatas == null || waveDatas.Length == 0) {Debug.LogWarning("waveDatas = null"); return;}
-        if(WaveNumber >= waveDatas.Length) { finalPanel.SetActive(true); return; }
+        if(WaveNumber >= waveDatas.Length) 
+        { 
+            finalPanel.SetActive(true);
+            return; 
+        }
         WaveData wave = waveDatas[WaveNumber % waveDatas.Length];
         WaveNumber++;
         if (wave == null){ Debug.LogError("Пустая волна");WaveStarting(); return;} 

@@ -2,8 +2,9 @@ using UnityEngine;
 public class EasyEnemy : Enemy
 {
     private float slow;
-    void Update()
+    public override void Update()
     {
+        base.Update();
         if(Player == null) return;
         float Magnitude = (Player.position - transform.position).magnitude;
         if ( Magnitude > SlowRange)
@@ -33,7 +34,7 @@ public class EasyEnemy : Enemy
     {
         if (collision.gameObject.CompareTag("Player") && collision.gameObject.TryGetComponent<IDamage>(out var target))
         {
-            target.TakeDamage(Damage);
+            target.TakeDamage(Damage,fire);
         }
         
     }
@@ -45,7 +46,7 @@ public class EasyEnemy : Enemy
             attackCD += Time.fixedDeltaTime;
             if (attackCD > 0.4f) 
             {   
-                target.TakeDamage(Damage);
+                target.TakeDamage(Damage, fire);
                 attackCD = 0f;
             }
         }
