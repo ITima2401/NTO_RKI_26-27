@@ -44,7 +44,7 @@ public class EasyEnemy : Enemy
         {
             
             attackCD += Time.fixedDeltaTime;
-            if (attackCD > 0.4f) 
+            if (attackCD > 1f) 
             {   
                 target.TakeDamage(Damage, fire);
                 attackCD = 0f;

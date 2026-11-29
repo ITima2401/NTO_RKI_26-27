@@ -65,6 +65,7 @@ public class Movement : MonoBehaviour
             var bus = GameBootstrap.Instance?.Bus;
             if (bus == null) { Debug.LogError("GameBootstrap = null"); return; }
             bus.Publish<MoneyAddEvent>(new MoneyAddEvent(Convert.ToInt32(2 * wave)));
+            AudioManager.Instance?.PlaySFX("Бульк");
             Destroy(other.gameObject);
         }
     }

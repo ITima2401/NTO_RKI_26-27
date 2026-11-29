@@ -44,6 +44,7 @@ public class Enemy : MonoBehaviour, IDamage
     {
         ChangeHP(-damage);
         if (fire >= 1) StartCoroutine(Fire(damage, fire));
+        AudioManager.Instance?.PlaySFX("Попадание");
     }
     IEnumerator Fire(int damage, float fire)
     {

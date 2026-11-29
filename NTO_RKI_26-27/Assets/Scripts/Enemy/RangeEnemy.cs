@@ -42,7 +42,8 @@ public class RangeEnemy : Enemy
     IEnumerator Attack(Vector3 dir)
     {
         isRecharge = false;
-        if (bullet == null) yield break;
+        if (bullet == null) yield break; 
+        AudioManager.Instance?.PlaySFX("Ïèó");
         Bullet _bullet = Instantiate(bullet, transform.position + dir , Quaternion.LookRotation(dir)).GetComponent<Bullet>();
         _bullet.Damage = Damage;
         _bullet.dir = dir * BulletSpeed;

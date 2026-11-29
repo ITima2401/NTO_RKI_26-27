@@ -55,6 +55,7 @@ public class Spawner : MonoBehaviour
         {
             isWaveActive = false;
             GameBootstrap.Instance?.Bus.Publish(new WaveEndedEvent(currentWaveNumber));
+            AudioManager.Instance?.PlayMusic("Μενώ");
         }
     }
 

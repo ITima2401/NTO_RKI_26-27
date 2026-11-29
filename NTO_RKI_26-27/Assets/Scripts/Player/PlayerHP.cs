@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
 
@@ -5,6 +6,8 @@ public class PlayerHP : MonoBehaviour, IDamage
 {
     public int HP;
     public int MaxHP;
+    private Coroutine regen;
+    private List<Coroutine> fires = new List<Coroutine>();
     [SerializeField] GameObject deadPanel;
     private void OnEnable()
     {
@@ -24,14 +27,22 @@ public class PlayerHP : MonoBehaviour, IDamage
         bus.Unsubscribe<WaveEndedEvent>(WaveEnd);
         bus.Unsubscribe<WaveStartedEvent>(WaveStart);
     }
-    private void WaveStart(WaveStartedEvent _) { StartCoroutine(Regen()); }
-    private void WaveEnd(WaveEndedEvent _) { StopAllCoroutines(); }
+    private void WaveStart(WaveStartedEvent _) { regen = StartCoroutine(Regen()); }
+    private void WaveEnd(WaveEndedEvent _) 
+    {
+        StopCoroutine(regen);
+        regen = null;
+
+        foreach (var f in fires) StopCoroutine(f);
+        fires.Clear();
+    }
     public void TakeDamage(int damage, float fire)
     {
         var bus = GameBootstrap.Instance?.Bus;
         if (bus == null) { Debug.LogError("GameBootstrap = null"); return; }
-        bus.Publish<HPAddEvent>(new HPAddEvent(-damage,0));
-        if (fire >= 1) StartCoroutine(Fire(damage, fire));
+        bus.Publish<HPAddEvent>(new HPAddEvent(-damage,0)); 
+        AudioManager.Instance?.PlaySFX("Попадание");
+        if (fire >= 1) fires.Add(StartCoroutine(Fire(damage, fire)));
     }
     private void HPChange(HPChangedEvent changedEvent)
     {

@@ -21,12 +21,14 @@ public class WaveManager : MonoBehaviour
         if(WaveNumber >= waveDatas.Length) 
         { 
             finalPanel.SetActive(true);
+            AudioManager.Instance?.PlayMusic("Финал");
             return; 
         }
         WaveData wave = waveDatas[WaveNumber % waveDatas.Length];
         WaveNumber++;
         if (wave == null){ Debug.LogError("Пустая волна");WaveStarting(); return;} 
         bus.Publish(new WaveStartedEvent(wave, WaveNumber));
+        AudioManager.Instance?.PlayMusic("Волна");
 
         
     }

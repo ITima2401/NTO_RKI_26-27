@@ -41,7 +41,6 @@ public class StatsDisplay : MonoBehaviour
         bus.Unsubscribe<WaveEndedEvent>(OnWaveEnded);
     }
 
-    // Все хендлеры просто перерисовывают весь текст.
     private void OnHPChanged(HPChangedEvent _) => RefreshText();
     private void OnDamageChanged(DamageChangedEvent _) => RefreshText();
     private void OnMiliDamageChanged(MiliDamageChangeEvent _) => RefreshText();
@@ -52,6 +51,7 @@ public class StatsDisplay : MonoBehaviour
     private void OnLuckChanged(LuckChangedEvent _) => RefreshText();
     private void OnMaxWeaponCountChanged(MaxWeaponCountChangeEvent _) => RefreshText();
     private void OnWaveEnded(WaveEndedEvent _) => RefreshText();
+
     private void RefreshText()
     {
         if (statsText == null) return;
