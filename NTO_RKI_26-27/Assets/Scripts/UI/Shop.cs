@@ -2,7 +2,6 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using static UnityEditor.Progress;
 
 public class Shop : MonoBehaviour
 {
@@ -12,6 +11,7 @@ public class Shop : MonoBehaviour
     [SerializeField] TMP_Text RefPrise;
     [SerializeField] Button RefBut;
     [SerializeField] Button[] buttons;
+    [SerializeField] TMP_Text[] Names;
     [SerializeField] TMP_Text[] Infs;
     [SerializeField] ScrollRect[] Scrolls;
     [SerializeField] TMP_Text[] Prise;
@@ -87,15 +87,19 @@ public class Shop : MonoBehaviour
             }
         }
         Menu.SetActive(true);
+
         var bus = GameBootstrap.Instance?.Bus;
         if (bus == null) { Debug.LogError("GameBootstrap = null"); return; }
+
         if(GameStats.Money >= RefStartPrise * refCount * refCount)
             bus.Publish<MoneyAddEvent>(new MoneyAddEvent(-(RefStartPrise * refCount * refCount)));
         refCount++;
         RefBut.interactable = GameStats.Money >= RefStartPrise * refCount * refCount;
         RefPrise.text = $"{RefStartPrise * refCount * refCount}";
+
         AllItems.PoolsSort();
         float[] Chances = new float[AllItems.pools.Length];
+
         for (int i = 0; i < AllItems.pools.Length; i++)
         {
             if (waveNum < AllItems.pools[i].MinWave) { Chances[i] = 0; continue; }
@@ -104,25 +108,29 @@ public class Shop : MonoBehaviour
                 * (1 + Mathf.Max(GameStats.Luck, -99) / 100f), AllItems.pools[i].MaxChance);
 
         }
+
         for (int i = 0; i < Items.Length; i++)
         {
             Panels[i].gameObject.SetActive(true);
             float D100 = UnityEngine.Random.Range(0f, 100f);
+
             for (int j = 0; j < AllItems.pools.Length; j++)
             {
                 if (D100 < Chances[j])
                 {
                     Items[i] = AllItems.pools[j].Items[UnityEngine.Random.Range(0, AllItems.pools[j].Items.Length)];
                     ShowInfo(i);
+                    Names[i].text = Items[i].Name;
                     Prise[i].text = $"{Items[i].Cost}";
                     Sprite[i].sprite = Items[i].sprite;
                     Panels[i].sprite = AllItems.pools[j].BackGround;
                     break;
                 }
-                if (j == AllItems.pools.Length - 1)
+                else if (j == AllItems.pools.Length - 1)
                 {
                     Items[i] = AllItems.pools[j].Items[UnityEngine.Random.Range(0, AllItems.pools[j].Items.Length)];
                     ShowInfo(i);
+                    Names[i].text = Items[i].Name;
                     Prise[i].text = $"{Items[i].Cost}";
                     Sprite[i].sprite = Items[i].sprite;
                     Panels[i].sprite = AllItems.pools[j].BackGround;

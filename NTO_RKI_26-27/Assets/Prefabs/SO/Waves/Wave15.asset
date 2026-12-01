@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ef61d7e88f0f634c97a2a01d317c037, type: 3}
+  m_Name: Wave15
+  m_EditorClassIdentifier: Assembly-CSharp::WaveData
+  Enemy:
+  - {fileID: 11400000, guid: 2a8abf82bb1679f42b45488b55ab70b0, type: 2}
+  - {fileID: 11400000, guid: 434aea964fefbbf4d8606a44091bca3d, type: 2}
+  - {fileID: 11400000, guid: 0578b1782d9a7524f8d2a1f946970700, type: 2}
+  WaveTime: 30
+  SpawnCount: 150

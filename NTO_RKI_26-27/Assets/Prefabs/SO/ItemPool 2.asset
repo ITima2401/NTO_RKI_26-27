@@ -12,11 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98cefc462f340c04eb0208cc7bf51ef0, type: 3}
   m_Name: ItemPool 2
   m_EditorClassIdentifier: Assembly-CSharp::ItemPool
-  MinWave: 2
-  MaxChance: 50
-  BaseChance: 40
+  MinWave: 4
+  MaxChance: 80
+  BaseChance: 20
   GrowPerWave: 5
-  BackGround: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  BackGround: {fileID: 21300000, guid: f6564d0702b897f4a8929751fd20d111, type: 3}
   Items:
-  - {fileID: 11400000, guid: 3fe3559d32c8e6b4783786dc421d87e2, type: 2}
-  - {fileID: 11400000, guid: 9716d8195cd64b642b49c222931bd0fb, type: 2}
+  - {fileID: 11400000, guid: 86581b9fe18f37643ab126424edad65b, type: 2}
+  - {fileID: 11400000, guid: 140fc2c426b2a69418c44356e64f11e5, type: 2}
+  - {fileID: 11400000, guid: 71debbe1c895238438ccae48e9a4727c, type: 2}
+  - {fileID: 11400000, guid: 8071cfa100beb5c41a1dcbd7ff71c508, type: 2}
+  - {fileID: 11400000, guid: 8a8c255b78f2a624e9c7b3dd3fb0df6d, type: 2}
+  - {fileID: 11400000, guid: a08f4b9d0abf0724092fff0404b166c4, type: 2}
+  - {fileID: 11400000, guid: d54e2001569af7b409264fc0f783c7f8, type: 2}
+  - {fileID: 11400000, guid: 3c245a0c051c61541999622db881d8eb, type: 2}
+  - {fileID: 11400000, guid: d2babbf433a212147a5a960c2dcd5860, type: 2}
+  - {fileID: 11400000, guid: aa0abaa34e05ed84db3e12fac9b992bb, type: 2}
+  - {fileID: 11400000, guid: bf1da3acc9f18b74a92568551c40b9f4, type: 2}
+  - {fileID: 11400000, guid: 9cca4fc864ab8c145a988c7282b55479, type: 2}

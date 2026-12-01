@@ -7,6 +7,8 @@ public class RangeEnemy : Enemy
     public float AttackRange;
     public GameObject bullet;
     public bool isRecharge = true;
+    private string[] strings = new string[2];
+    
     public override void Update()
     {
         base.Update();
@@ -32,6 +34,8 @@ public class RangeEnemy : Enemy
     public override void DataUpdate(EnemyData data)
     {
         if (data == null) return;
+        strings[0] = "œËÛ";
+        strings[1] = "œ‡Û";
         base.DataUpdate(data);
         attackCD = data.AttackCD;
         AttackRange = data.AttackRange;
@@ -42,8 +46,8 @@ public class RangeEnemy : Enemy
     IEnumerator Attack(Vector3 dir)
     {
         isRecharge = false;
-        if (bullet == null) yield break; 
-        AudioManager.Instance?.PlaySFX("œËÛ");
+        if (bullet == null) yield break;
+        AudioManager.Instance?.PlaySFX(strings[Random.Range(0, 2)]);
         Bullet _bullet = Instantiate(bullet, transform.position + dir , Quaternion.LookRotation(dir)).GetComponent<Bullet>();
         _bullet.Damage = Damage;
         _bullet.dir = dir * BulletSpeed;

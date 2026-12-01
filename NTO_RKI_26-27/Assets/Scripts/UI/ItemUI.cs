@@ -1,10 +1,12 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class ItemUI : MonoBehaviour
 {
     public Item item;
+    public Image image;
     public GameObject InfPanel;
     public TMP_Text text;
     public void PointerEnter(BaseEventData eventData)

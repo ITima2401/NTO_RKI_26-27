@@ -3,7 +3,6 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "SimpleRelic", menuName = "Scriptable Objects/Items/SimpleRelic")]
 public class SimpleRelic : Item
 {
-
     public int HP;
     public int MaxHP;
     public int Luck;
@@ -35,9 +34,10 @@ public class SimpleRelic : Item
         Append("Регенерация", Regen, "/сек");
         Append("Скорость", Speed);
         Append("Удача", Luck);
-        Append("Ближний урон", MiliDamage);
-        Append("Дальний урон", RangeDamage);
         Append("Максимальное кол-во оружий", MaxWeaponCount);
+        Append("Дальний урон", RangeDamage);
+        Append("Ближний урон", MiliDamage);
+        Append("Длительность огня", Fire);
         Append("Урон", Damage_mod, "%");
 
         return info;

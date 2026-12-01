@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2456415513040823518}
   - component: {fileID: 968748772864588456}
   - component: {fileID: 5058723232464688566}
-  - component: {fileID: 5196166589621840746}
+  - component: {fileID: 8255929053362712998}
   m_Layer: 0
   m_Name: FlyEnemy
   m_TagString: Enemy
@@ -29,8 +29,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -3.02, y: 0, z: -0.1}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.4, y: 1.4, z: 1.4}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 3894525279805875073}
   m_Father: {fileID: 0}
@@ -83,7 +83,7 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 116
   m_CollisionDetection: 0
---- !u!114 &5196166589621840746
+--- !u!114 &8255929053362712998
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -92,22 +92,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 5685528253578785725}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3f6bac6d562803d4a834375f34b0d064, type: 3}
+  m_Script: {fileID: 11500000, guid: 2874237314b9ad747b2673487ad3815c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RangeEnemy
-  Player: {fileID: 0}
-  Loot: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::EasyEnemy
   HP: 0
+  fire: 0
   MaxHP: 0
-  Speed: 0
   Damage: 0
+  Speed: 0
+  attackCD: 0
   SlowRange: 0
   StopRange: 0
-  attackCD: 0
-  BulletSpeed: 0
-  AttackRange: 0
-  bullet: {fileID: 0}
-  isRecharge: 1
+  Player: {fileID: 0}
+  Loot: {fileID: 0}
 --- !u!1001 &3568710620904080490
 PrefabInstance:
   m_ObjectHideFlags: 0

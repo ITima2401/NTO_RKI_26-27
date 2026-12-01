@@ -16,8 +16,17 @@ MonoBehaviour:
   MaxChance: 100
   BaseChance: 100
   GrowPerWave: 0
-  BackGround: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  BackGround: {fileID: 21300000, guid: 27ce4fd202f094a4a8c92ec7a560a467, type: 3}
   Items:
-  - {fileID: 11400000, guid: 706c3b8fb583b674597f82e1c87cd4d1, type: 2}
+  - {fileID: 11400000, guid: a5c1ffd037be3eb4099c9917155488c4, type: 2}
+  - {fileID: 11400000, guid: acb47eb9d73983743a4a89d4710d9b2d, type: 2}
+  - {fileID: 11400000, guid: 76fab9ca63cd99e4e913a93d224508a2, type: 2}
+  - {fileID: 11400000, guid: 8e073af15b89b8b45818f6536d82a909, type: 2}
+  - {fileID: 11400000, guid: abebc553ea0e5f74fb56976949de0e49, type: 2}
+  - {fileID: 11400000, guid: 19247cee1235e4f4081ff5f43dee2be4, type: 2}
+  - {fileID: 11400000, guid: cf2b9ebb478b09e4aa97eefcc80043dc, type: 2}
+  - {fileID: 11400000, guid: a5e760a52eef2494eb395665fd7ecc54, type: 2}
+  - {fileID: 11400000, guid: f9a0a26441921a749ad5ec19d625ba4d, type: 2}
+  - {fileID: 11400000, guid: e890850fd559f4b46bca5ffe017bd74a, type: 2}
+  - {fileID: 11400000, guid: 9716d8195cd64b642b49c222931bd0fb, type: 2}
   - {fileID: 11400000, guid: b89eacbc39198d5448daa92a6b3e43ae, type: 2}
-  - {fileID: 11400000, guid: e1ff31ca86dfd9947878cdb6c30a2e86, type: 2}

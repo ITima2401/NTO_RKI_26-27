@@ -5,7 +5,6 @@ public class WaveManager : MonoBehaviour
 {
     [SerializeField] WaveData[] waveDatas;
     [SerializeField] GameObject finalPanel;
-    [SerializeField] GameObject Fon;
     private int WaveNumber;
 
     private void Start()

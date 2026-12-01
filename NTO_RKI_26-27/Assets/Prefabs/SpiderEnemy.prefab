@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2996947192047815033}
   - component: {fileID: 7774909752321707174}
   - component: {fileID: 7530911076436111697}
-  - component: {fileID: 6990544192197818461}
+  - component: {fileID: -4521430806074410564}
   m_Layer: 0
   m_Name: SpiderEnemy
   m_TagString: Enemy
@@ -29,8 +29,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.4, y: 1.4, z: 1.4}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 4992749631910407264}
   m_Father: {fileID: 0}
@@ -83,7 +83,7 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 116
   m_CollisionDetection: 0
---- !u!114 &6990544192197818461
+--- !u!114 &-4521430806074410564
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -92,18 +92,23 @@ MonoBehaviour:
   m_GameObject: {fileID: 6350463750641023960}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2874237314b9ad747b2673487ad3815c, type: 3}
+  m_Script: {fileID: 11500000, guid: 3f6bac6d562803d4a834375f34b0d064, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EasyEnemy
-  Player: {fileID: 0}
-  Loot: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::RangeEnemy
   HP: 0
+  fire: 0
   MaxHP: 0
-  Speed: 0
   Damage: 0
+  Speed: 0
+  attackCD: 0
   SlowRange: 0
   StopRange: 0
-  attackCD: 0
+  Player: {fileID: 0}
+  Loot: {fileID: 0}
+  BulletSpeed: 0
+  AttackRange: 0
+  bullet: {fileID: 0}
+  isRecharge: 1
 --- !u!1001 &4810818754433125259
 PrefabInstance:
   m_ObjectHideFlags: 0

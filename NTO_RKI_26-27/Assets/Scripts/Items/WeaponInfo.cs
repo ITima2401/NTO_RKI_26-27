@@ -21,13 +21,14 @@ public class WeaponInfo : Item
 
         void Append(string label, float value, string suffix = "")
         {
-            info += $"{label} {value.ToString("0.#")}{suffix}\n";
+            if(value>0)info += $"{label} {value.ToString("0.#")}{suffix}\n";
         }
 
         if (isRange) info += "Тип: дальний бой\n";
         else info += "Тип: ближний бой\n";
 
-        Append("Урон", Damage);
+        Append("Урон", Damage*100,"%");
+        Append("Урон огнем", Fire, " сек");
         Append("Перезарядка", Recharge, " сек");
         Append("Дальность", Range);
         if (isRange) Append("Скорость пули", BulletSpeed);

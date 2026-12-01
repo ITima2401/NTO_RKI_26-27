@@ -45,14 +45,14 @@ public class ShowRelic : MonoBehaviour
             if (item is WeaponInfo)
             {
                 GameObject image = Instantiate(WeaponPref, weaponGrid.transform);
-                image.GetComponent<Image>().sprite = item.sprite;
+                image.GetComponent<ItemUI>().image.sprite = item.sprite;
                 image.GetComponent<ItemUI>().item = item;
                 Weapons.Add(image);
             }
             else
             {
-                GameObject image = Instantiate(RelicPref, relicGrid.transform);
-                image.GetComponent<Image>().sprite = item.sprite;
+                GameObject image = Instantiate(RelicPref, relicGrid.transform); 
+                image.GetComponent<ItemUI>().image.sprite = item.sprite;
                 image.GetComponent<ItemUI>().item = item;
                 Relics.Add(image);
             }

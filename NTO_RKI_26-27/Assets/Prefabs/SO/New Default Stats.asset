@@ -12,15 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad3d49680d9be89418bbc0a044aa90f1, type: 3}
   m_Name: New Default Stats
   m_EditorClassIdentifier: Assembly-CSharp::DefaultStats
-  HP: 6
+  HP: 100
   Luck: 0
-  MiliDamage: 1
-  RangeDamage: 2
+  Fire: 100
+  MiliDamage: 15
+  RangeDamage: 15
   MaxWeaponCount: 6
   Damage: 100
   Regen: 0.1
-  Speed: 7
+  Speed: 6
   Items:
   - {fileID: 11400000, guid: b89eacbc39198d5448daa92a6b3e43ae, type: 2}
-  - {fileID: 11400000, guid: b89eacbc39198d5448daa92a6b3e43ae, type: 2}
-  - {fileID: 11400000, guid: 9716d8195cd64b642b49c222931bd0fb, type: 2}

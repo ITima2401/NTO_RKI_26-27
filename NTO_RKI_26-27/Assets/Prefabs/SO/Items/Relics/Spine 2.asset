@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73234353375940e4e89fc35ad19a968f, type: 3}
+  m_Name: Spine 2
+  m_EditorClassIdentifier: Assembly-CSharp::SimpleRelic
+  Name: "\u0418\u0433\u043B\u0430"
+  Cost: 80
+  sprite: {fileID: 21300000, guid: 83ba2497e3293fd4d8f90c86ec67a8ef, type: 3}
+  HP: 0
+  MaxHP: 0
+  Luck: 0
+  Fire: 0
+  MiliDamage: 25
+  RangeDamage: -10
+  MaxWeaponCount: 0
+  Damage_mod: 0
+  Regen: 0
+  Speed: 0
